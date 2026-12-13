@@ -1,9 +1,10 @@
 name: Daily Check-in
 
 on:
-  # Không dùng schedule của GitHub Actions (thường trễ nhiều giờ).
-  # Scheduler bên ngoài (Bé Mít) gọi workflow_dispatch lúc 4:45 sáng giờ Việt Nam.
   workflow_dispatch:
+  # Run every three hours, offset from the top of the hour (UTC).
+  schedule:
+    - cron: '17 */3 * * *'
 
 permissions:
   contents: read
